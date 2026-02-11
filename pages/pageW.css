@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap');
+
+*{
+    background-color: rgb(255, 255, 255);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container{
+
+    
+}
+
+::selection{
+    color: rgb(249, 250, 215);
+    background-color: rgb(255, 0, 0);
+}
+
+.W_h1{
+    color: rgb(11, 11, 11);
+    font-size: 100px;
+    font-weight: 700;   
+    margin: 0;
+    top: 0;
+    text-align: center;
+    align-items: center;
+    padding: 140px 20px 20px 10px; 
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    margin-bottom: 160px;
+}
+
+.list_t{
+    margin-top: 170px;
+}
+.list_p{
+    align-items: center;  
+    text-align: center;  
+    color: rgb(10, 10, 10);
+    font-size: 40px;
+    font-weight: 500; 
+    line-height: 2.2;  
+}
+
+.list_w{
+    margin-top: 520px;
+    margin-bottom: 50px;
+}
+
+.listw_p{
+    align-items: center;  
+    text-align: center;  
+    color: rgb(10, 10, 10);
+    font-size: 70px;
+    font-weight: 400; 
+}
+
+.listw_c{
+    align-items: center;  
+    text-align: center;  
+    color: rgba(10, 10, 10, 0.874);
+    font-size: 14px;
+}
+
+.img{
+    padding-top: 120px;
+    width: 200px;
+    height: 890px;
+    align-items: center;  
+    text-align: center;  
+    margin: 0 auto  ;
+    cursor: pointer; 
+    pointer-events: none;
+
+}
+
+.img2{
+    width: 200px;
+    height: 100px;
+    padding-bottom: 260px;
+    align-items: center;  
+    text-align: center;  
+    margin: 0 auto;
+  
+}
+.img1{
+
+    height: 100px;
+    align-items: center;  
+    text-align: center;  
+    margin: 0 auto;
+    pointer-events: none;
+}

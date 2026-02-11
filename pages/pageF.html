@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <link rel="icon" href="/Group 5.svg">
+    <link rel="stylesheet" href="/pages/pageF.css">
+    <title>)))</title>
+    <style>
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .text{
+            color: rgb(255, 255, 255);
+            margin-right: 40px;
+        }
+
+        .but_a2{
+          
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.619);
+    background-color: black;
+    border-radius: 14px;
+    padding: 10px;
+    width: 30px;
+    height: 10px;
+   
+     transition: all 0.2s ease-in;
+     font-size: 20px;
+}
+
+.but_a2:hover{
+   
+    color: rgb(102, 102, 102);
+   
+}
+
+        .slider-container {
+            display: block;
+            max-width: 1250px;
+            max-height: 1900px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 20px 20px 22px;
+/*          
+            border: 1px solid rgba(255,255,255,0.08); */
+        }
+
+        /* Область просмотра слайдера (видимая часть) */
+        .slider-viewport {
+            overflow: hidden;
+            background: #000000;
+        }
+
+        /* Горизонтальная лента с фото (flex — основа) */
+        .slider-track {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.15, 0.9, 0.25, 1);
+            cursor: grab;
+            touch-action: pan-y; /* Вертикальные свайпы не трогаем, горизонтальные — работаем */
+        }
+
+        .slider-track:active {
+            cursor: grabbing;
+        }
+
+        /* Каждый слайд — фото во всю ширину контейнера */
+        .slide {
+            flex: 0 0 100%;       /* Всегда 100% ширины viewport */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6px;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 650px;
+            max-height: 900px;
+            object-fit: cover;    /* Аккуратное заполнение, можно заменить на contain если нужны целые фото */
+     
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border: 2px solid rgba(173, 173, 173, 0.1);
+            transition: transform 0.25s ease, border-color 0.2s;
+            user-select: none;
+            pointer-events: none; /* Чтобы img не перехватывал drag */
+        }
+
+        /* Кнопки навигации */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 400;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 15;
+            line-height: 1;
+            padding-bottom: 4px; /* для визуального центрирования стрелки */
+        }
+
+        .slider-btn:hover {
+            background: rgba(23, 23, 23, 0.9);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .slider-btn:active {
+            transform: translateY(-50%) scale(0.96);
+        }
+
+        .btn-prev {
+            left: -12px;
+        }
+
+        .btn-next {
+            right: -12px;
+        }
+
+        /* Точки-индикаторы */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.153);
+           
+            cursor: pointer;
+            transition: 0.2s;
+            /* box-shadow: 0 2px 6px rgba(0,0,0,0.3); */
+        }
+
+        .dot.active {
+            background: #fff;
+            box-shadow: 0 0 16px #e0e0e046;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 720px) {
+            .slider-container {
+                padding: 12px 12px 32px;
+            }
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+            }
+            .btn-prev { left: -6px; }
+            .btn-next { right: -6px; }
+            .slide img {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slider-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 22px;
+                background: rgba(10, 14, 23, 0.9);
+            }
+            .btn-prev { left: 2px; }
+            .btn-next { right: 2px; }
+        }
+
+        /* Декоративный счётчик (опционально) */
+        .counter-info {
+            position: absolute;
+            bottom: 8px;
+            right: 24px;
+            color: rgba(220, 240, 255, 0.7);
+            font-size: 14px;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 14px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            border: 0.5px solid rgba(255,255,255,0.2);
+            letter-spacing: 1px;
+            z-index: 20;
+        }
+    </style>
+</head>
+
+
+<body>
+            <div class="text">
+                <h1 class="h1">МЫ❤</h1>
+                <a href="/index.html" class="but_a2">Обратно</a>
+            </div>
+
+<div class="slider-container">
+    <!-- Область просмотра + лента с фото -->
+    <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack">
+            <!-- Слайды с фото (берите свои изображения) -->
+            <div class="slide"><img src="/изображение 6.png" alt="2" loading="lazy"></div>
+            <div class="slide"><img src="/image copy 4 1.png" alt="2" loading="lazy"></div>
+            <div class="slide"><img src="/image copy 3 1.png" alt="2" loading="lazy"></div>
+            <div class="slide"><img src="/image copy 2 1.png" alt="2" loading="lazy"></div>
+            <div class="slide"><img src="/изображение 7.png" alt="3" loading="lazy"></div>
+             <div class="slide"><img src="/image copy 5.png" alt="3" loading="lazy"></div>
+        </div>
+    </div>
+
+    <!-- Стрелки навигации -->
+    <button class="slider-btn btn-prev" id="prevBtn" aria-label="Предыдущее фото">‹</button>
+    <button class="slider-btn btn-next" id="nextBtn" aria-label="Следующее фото">›</button>
+
+    <!-- Индикаторы (точки) -->
+    <div class="slider-dots" id="sliderDots"></div>
+    
+    <!-- Счётчик (необязательно) -->
+    <div class="counter-info" id="counter">1 / 5</div>
+
+
+</div>
+
+
+
+
+
+<script>
+    (function(){
+        "use strict";
+
+        // Элементы
+        const track = document.getElementById('sliderTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('sliderDots');
+        const counter = document.getElementById('counter');
+
+        // Все слайды (фото)
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+
+        // Текущий индекс
+        let currentIndex = 0;
+        // Флаг для drag-свайпа
+        let isDragging = false;
+        let startX = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+
+        // Инициализация: создаём точки, устанавливаем первый слайд
+        function init() {
+            // Создаём точки (dots)
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (idx === currentIndex) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(idx));
+                dotsContainer.appendChild(dot);
+            });
+            updateCounter();
+            setPositionByIndex();
+        }
+
+        // Перемещение ленты (transform) на основе currentIndex
+        function setPositionByIndex() {
+            if (!track) return;
+            currentTranslate = -currentIndex * 100; // в процентах
+            track.style.transform = `translateX(${currentTranslate}%)`;
+            prevTranslate = currentTranslate;
+            
+            // Обновляем активные точки
+            const allDots = document.querySelectorAll('.dot');
+            allDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+            updateCounter();
+        }
+
+        // Обновляем счётчик "1/5"
+        function updateCounter() {
+            if (counter) {
+                counter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+            }
+        }
+
+        // Переход к конкретному слайду
+        function goToSlide(index) {
+            if (index < 0) index = 0;
+            if (index >= totalSlides) index = totalSlides - 1;
+            currentIndex = index;
+            setPositionByIndex();
+        }
+
+        // Следующий / предыдущий
+        function nextSlide() {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; // зацикливание (опционально)
+            }
+            setPositionByIndex();
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = totalSlides - 1; // зацикливание
+            }
+            setPositionByIndex();
+        }
+
+        // ---- Touch / Drag (горизонтальные свайпы) ----
+        function dragStart(e) {
+            e.preventDefault();
+            isDragging = true;
+            startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            track.style.transition = 'none'; // убираем анимацию во время драга
+            track.style.cursor = 'grabbing';
+        }
+
+        function dragMove(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            
+            const currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            const diffX = currentX - startX;
+            
+            // Сдвиг относительно текущей позиции (в процентах)
+            const movePercent = (diffX / track.parentElement.offsetWidth) * 100;
+            let newTranslate = prevTranslate + movePercent;
+            
+            // Ограничиваем, чтобы не уехать за первый или последний слайд
+            if (newTranslate > 0) {
+                newTranslate = 0;
+            } else if (newTranslate < -(totalSlides - 1) * 100) {
+                newTranslate = -(totalSlides - 1) * 100;
+            }
+            
+            track.style.transform = `translateX(${newTranslate}%)`;
+            currentTranslate = newTranslate;
+        }
+
+        function dragEnd(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            track.style.transition = 'transform 0.4s cubic-bezier(0.15, 0.9, 0.25, 1)';
+            track.style.cursor = 'grab';
+
+            // Определяем, на какой слайд перейти
+            const movePercent = currentTranslate - prevTranslate;
+            const threshold = 15; // % — чувствительность свайпа
+            
+            if (Math.abs(movePercent) > threshold) {
+                if (movePercent < 0 && currentIndex < totalSlides - 1) {
+                    currentIndex++;
+                } else if (movePercent > 0 && currentIndex > 0) {
+                    currentIndex--;
+                }
+            }
+            
+            // Жесткая привязка к индексу
+            setPositionByIndex();
+        }
+
+        // Отмена drag если уходим за пределы
+        function dragCancel() {
+            if (isDragging) {
+                isDragging = false;
+                track.style.transition = 'transform 0.4s cubic-bezier(0.15, 0.9, 0.25, 1)';
+                track.style.cursor = 'grab';
+                setPositionByIndex();
+            }
+        }
+
+        // ---- Привязка событий ----
+        function bindEvents() {
+            // Мышиные события
+            track.addEventListener('mousedown', dragStart);
+            window.addEventListener('mousemove', dragMove);
+            window.addEventListener('mouseup', dragEnd);
+            window.addEventListener('mouseleave', dragCancel); // если мышь ушла с окна
+
+            // Тач-события
+            track.addEventListener('touchstart', dragStart, { passive: false });
+            track.addEventListener('touchmove', dragMove, { passive: false });
+            track.addEventListener('touchend', dragEnd);
+            track.addEventListener('touchcancel', dragCancel);
+
+            // Кнопки
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+
+            // Отмена стандартного драга картинок
+            track.addEventListener('dragstart', (e) => e.preventDefault());
+        }
+
+        // Старт
+        init();
+        bindEvents();
+    })();
+</script>
+
+<!-- 
+    Фото подгружаются с picsum.photos (случайные, бесплатные).
+    Замените URL на свои локальные изображения или любые ссылки.
+    При необходимости адаптируйте object-fit в .slide img (cover / contain).
+-->
+
+ 
+</body>
+</html>
